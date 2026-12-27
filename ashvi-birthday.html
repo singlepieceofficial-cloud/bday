@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday Ashvi Batra 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #d4af37;
+    --gold-light: #f6e29e;
+    --rose: #ff4d6d;
+    --rose-dark: #b91c4a;
+    --ink: #0f0f0f;
+    --paper: #fffdf7;
+    --glass: rgba(255, 255, 255, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.45);
+    --shadow: 0 25px 60px -15px rgba(0,0,0,0.22);
+    --ease: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    height: 100%;
+    overflow-x: hidden;
+    background: radial-gradient(1200px 800px at 50% -10%, #fff1e6 0%, #ffe5e5 35%, #f3e0ff 100%);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    touch-action: manipulation;
+  }
+
+  /* ---------- Smooth scroll container (Lenis) ---------- */
+  #lenis { height: 100vh; overflow-y: auto; }
+
+  /* ---------- Background blobs ---------- */
+  .blobs {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(72px);
+    opacity: 0.45;
+    animation: blob 18s ease-in-out infinite;
+  }
+  .b1 { width: 520px; height: 520px; background: var(--rose); top: 8%; left: -8%; animation-delay: 0s; }
+  .b2 { width: 460px; height: 460px; background: #c084fc; bottom: 12%; right: -10%; animation-delay: -6s; }
+  .b3 { width: 400px; height: 400px; background: var(--gold); top: 40%; left: 55%; animation-delay: -12s; }
+  @keyframes blob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -60px) scale(1.1); }
+    66% { transform: translate(-30px, 50px) scale(0.95); }
+  }
+
+  /* ---------- Confetti canvas ---------- */
+  #confetti {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 60;
+  }
+
+  /* ---------- Floating sparkles ---------- */
+  .sparkles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden;
+  }
+  .sparkle {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 12px #fff, 0 0 24px var(--gold);
+    opacity: 0;
+    animation: sparkle 6s ease-in-out infinite;
+  }
+  @keyframes sparkle {
+    0%, 100% { transform: translateY(0) scale(0.8); opacity: 0; }
+    50% { transform: translateY(-40px) scale(1.2); opacity: 0.9; }
+  }
+
+  /* ---------- Stage / sections ---------- */
+  .stage {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px 160px;
+    text-align: center;
+  }
+
+  .section {
+    position: relative;
+    z-index: 10;
+    padding: 120px 20px;
+    text-align: center;
+  }
+
+  /* ---------- Glass card ---------- */
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    background: var(--glass);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--glass-border);
+    border-radius: 44px;
+    box-shadow: var(--shadow);
+    padding: 48px 30px 60px;
+    animation: cardEnter 1.2s var(--ease) both;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(0) rotateY(0);
+    transition: transform 0.1s;
+    z-index: 10;
+  }
+
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(50px) scale(0.92); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, transparent 55%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ---------- Badge ---------- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 22px;
+    background: rgba(255,255,255,0.85);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: var(--rose-dark);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 20px var(--gold-glow, rgba(212, 175, 55, 0.3));
+    position: relative; z-index: 2;
+  }
+
+  /* ---------- Typography ---------- */
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 9vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    position: relative; z-index: 2;
+  }
+  h1 .gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+    font-weight: 700;
+    color: var(--rose-dark);
+    margin-bottom: 6px;
+    position: relative; z-index: 2;
+  }
+
+  .age {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 34px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    position: relative; z-index: 2;
+  }
+
+  /* ---------- Cake ---------- */
+  .cake-wrap {
+    position: relative;
+    width: 190px; height: 150px;
+    margin: 0 auto 26px;
+    cursor: pointer;
+    z-index: 2;
+    user-select: none;
+  }
+  .cake-wrap:active { transform: scale(0.96); }
+
+  .cake {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 150px; height: 80px;
+    background: #fff;
+    border-radius: 12px 12px 0 0;
+    border: 8px solid #c9184a;
+    box-shadow: inset 0 -8px 0 #a8143d;
+  }
+  .cake::before {
+    content: "";
+    position: absolute;
+    top: -12px; left: -12px;
+    right: -12px; bottom: 0;
+    border-radius: 14px 14px 0 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 8px, var(--gold) 8px, var(--gold) 16px);
+    z-index: 1;
+  }
+  .cake::after {
+    content: "";
+    position: absolute;
+    top: 10px; left: 14px;
+    width: 24px; height: 24px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 36px 0 0 var(--gold), 72px 0 0 var(--gold);
+    z-index: 1;
+  }
+
+  .candle {
+    position: absolute;
+    bottom: 80px; left: 50%;
+    transform: translateX(-50%);
+    width: 16px; height: 42px;
+    background: var(--gold);
+    border-radius: 6px 6px 0 0;
+    transition: transform 0.16s;
+  }
+  .candle::before {
+    content: "";
+    position: absolute;
+    top: -17px; left: 50%;
+    transform: translateX(-50%);
+    width: 30px; height: 30px;
+    background: var(--rose);
+    border-radius: 50%;
+    box-shadow: 0 0 18px var(--rose);
+  }
+  .flame {
+    position: absolute;
+    top: -19px; left: 50%;
+    transform: translateX(-50%);
+    width: 20px; height: 26px;
+    background: radial-gradient(circle at 50% 30%, #fff9c4 0%, #ffeb3b 65%, transparent 100%);
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 0 0 18px #ffeb3b, 0 0 40px #ffeb3b;
+    animation: flicker 1.4s ease-in-out infinite;
+    z-index: 4;
+  }
+  .flame.out { display: none; }
+
+  .smoke {
+    position: absolute;
+    top: -32px; left: 50%;
+    transform: translateX(-50%);
+    width: 16px; height: 16px;
+    background: rgba(200,200,200,0.4);
+    border-radius: 50%;
+    opacity: 0;
+    animation: rise 1.8s ease-out forwards;
+  }
+
+  @keyframes flicker {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    25% { transform: translateX(-50%) scale(0.85); opacity: 0.85; }
+    50% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+    75% { transform: translateX(-50%) scale(0.92); opacity: 0.92; }
+  }
+  @keyframes rise {
+    0% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.5; }
+    100% { transform: translateX(-50%) translateY(-22px) scale(2); opacity: 0; }
+  }
+
+  /* ---------- Make a Wish button (PREMIUM) ---------- */
+  .wish-btn-wrap {
+    position: relative;
+    margin-top: 20px;
+    z-index: 2;
+  }
+
+  .wish-btn {
+    position: relative;
+    padding: 16px 44px;
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #fff;
+    background: linear-gradient(135deg, var(--rose-dark), var(--rose));
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(185, 28, 74, 0.5);
+    transition: transform 0.12s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .wish-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(255, 77, 109, 0.55);
+  }
+  .wish-btn:active {
+    transform: translateY(0);
+  }
+  .wish-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* Shine overlay on button */
+  .wish-btn::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: 0.6s;
+    pointer-events: none;
+  }
+  .wish-btn:hover::after {
+    left: 100%;
+  }
+
+  .wish-btn .btn-glow {
+    position: absolute;
+    inset: -4px;
+    border-radius: 34px;
+    background: linear-gradient(135deg, #ffeb3b, var(--gold), var(--rose));
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: -1;
+    filter: blur(12px);
+  }
+  .wish-btn:hover .btn-glow {
+    opacity: 0.8;
+  }
+
+  /* ---------- Message ---------- */
+  .message {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: #444;
+    line-height: 1.8;
+    min-height: 4em;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    position: relative; z-index: 2;
+  }
+  .message.show { opacity: 1; transform: translateY(0); }
+  .message strong { color: var(--rose-dark); font-weight: 800; }
+
+  /* ---------- Wish Modal ---------- */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 15, 15, 0.35);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .wish-modal {
+    position: fixed;
+    left: 50%;
+    bottom: -600px;
+    width: 92%;
+    max-width: 420px;
+    transform: translateX(-50%);
+    background: var(--paper);
+    border: 1px solid var(--glass-border);
+    border-radius: 40px 40px 0 0;
+    box-shadow: 0 -30px 80px -20px rgba(0,0,0,0.3);
+    z-index: 101;
+    transition: bottom 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    padding: 32px 24px 40px;
+    text-align: center;
+  }
+  .wish-modal.open {
+    bottom: 0;
+  }
+
+  .modal-handle {
+    width: 44px; height: 6px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 10px;
+    margin: 0 auto 24px;
+  }
+
+  .wish-modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 6vw, 2.2rem);
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+  .wish-modal p {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 26px;
+    line-height: 1.6;
+  }
+
+  .wish-input-wrap {
+    position: relative;
+    margin-bottom: 24px;
+  }
+  #wish-input {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 2px solid rgba(0,0,0,0.12);
+    border-radius: 20px;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+  #wish-input:focus {
+    border-color: var(--rose-dark);
+    box-shadow: 0 0 0 8px rgba(255,77,109,0.1);
+  }
+  #wish-input::placeholder { color: #aaa; }
+
+  .send-wish-btn {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--rose-dark);
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(185, 28, 74, 0.4);
+    transition: transform 0.1s, background 0.2s;
+  }
+  .send-wish-btn:hover { background: var(--rose); transform: translateY(-1px); }
+  .send-wish-btn:active { transform: translateY(0); }
+  .send-wish-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+  /* ---------- Sent wish display ---------- */
+  .sent-wish {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--gold-light), rgba(212,175,55,0.25));
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 20px;
+    color: #5a3e00;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.5s ease;
+    display: none;
+  }
+  .sent-wish.show {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* ---------- Note section ---------- */
+  .note-card {
+    max-width: 640px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 36px;
+    padding: 56px 32px;
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .note-card.reveal { opacity: 1; transform: translateY(0); }
+
+  .note-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+  }
+  .note-card h2 .gold {
+    background: linear-gradient(135deg, var(--gold), #f6e29e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .note-card p {
+    font-size: 1.15rem;
+    color: #555;
+    line-height: 1.9;
+    font-weight: 500;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 80px 20px 60px;
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative; z-index: 10;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 480px) {
+    .stage { padding: 20px 16px 140px; }
+    .card { padding: 40px 24px 50px; border-radius: 38px; }
+    .section { padding: 90px 20px; }
+    .note-card { padding: 44px 24px; }
+    .wish-modal { width: 94%; padding: 28px 20px 36px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .sparkle, .flame { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="lenis">
+
+  <!-- Hero -->
+  <section class="stage" id="hero">
+    <canvas id="confetti"></canvas>
+    <div class="blobs">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+    <div class="sparkles" id="sparkles"></div>
+
+    <div class="card">
+      <div class="badge">✨ Twenty & Fabulous</div>
+      <h1>Happy <span class="gold">Birthday</span></h1>
+      <div class="name">Ashvi Batra</div>
+      <div class="age">20</div>
+
+      <div class="cake-wrap" id="cakeWrap" role="button" aria-label="Blow out the candle">
+        <div class="cake"></div>
+        <div class="candle">
+          <div class="flame" id="flame"></div>
+          <div class="smoke" id="smoke"></div>
+        </div>
+      </div>
+
+      <div class="wish-btn-wrap">
+        <button class="wish-btn" id="blowBtn" disabled>
+          <span class="btn-glow"></span>
+          Make a Wish 🕯️
+        </button>
+      </div>
+
+      <p class="message" id="message">
+        Make a wish, <strong>Ashvi</strong>. Your twenties are going to be absolutely incredible. Love you so much! 💖
+      </p>
+    </div>
+  </section>
+
+  <!-- Wish Modal (hidden by default) -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="wish-modal" id="wishModal">
+    <div class="modal-handle"></div>
+    <h2>Make a Wish</h2>
+    <p>What would you like to wish for Ashvi?</p>
+    <div class="wish-input-wrap">
+      <input type="text" id="wish-input" placeholder="Type your wish here..." maxlength="140">
+    </div>
+    <button class="send-wish-btn" id="sendWishBtn" disabled>Send Wish 💫</button>
+    <div class="sent-wish" id="sentWish">
+      Your wish has been sent to the universe ✨
+    </div>
+  </div>
+
+  <!-- Note -->
+  <section class="section" id="note">
+    <div class="note-card" id="noteCard">
+      <h2>A little something for you, <span class="gold">Ashvi</span></h2>
+      <p>
+        Twenty looks stunning on you. May this year bring you every kind of magic, every kind of joy, and every reason to celebrate. Keep shining, birthday girl. 🌟
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    Made with ❤️ and a lot of motion for Ashvi Batra — Happy 20th!
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.0.32/bundled/lenis.min.js"></script>
+<script>
+(function() {
+  /* ---------- Smooth scroll (Lenis) ---------- */
+  let lenis;
+  try {
+    lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothTouch: false,
+      touchMultiplier: 2,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.scrollerProxy(document.body, {
+      scrollTop(value) {
+        if (arguments.length) return lenis.scrollTo(value);
+        return lenis.scroll;
+      },
+      getBoundingClientRect() {
+        return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
+      },
+      pinType: document.body.style.transform ? 'transform' : 'fixed',
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  } catch (e) {
+    console.log('Lenis/GSAP not loaded, falling back to native scroll');
+  }
+
+  /* ---------- Confetti ---------- */
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let width, height, particles = [];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const colors = ['#d4af37', '#ff4d6d', '#fff', '#f6e29e', '#c084fc', '#ffe5e5'];
+
+  function randomRange(min, max) { return Math.random() * (max - min) + min; }
+
+  function burst(x, y) {
+    const count = 120;
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x, y,
+        vx: randomRange(-9, 9),
+        vy: randomRange(-17, -4),
+        size: randomRange(4, 11),
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 100,
+        gravity: 0.28,
+        rot: randomRange(0, 360),
+        rotSpeed: randomRange(-10, 10)
+      });
+    }
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, width, height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.gravity;
+      p.life--;
+      p.rot += p.rotSpeed;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.globalAlpha = Math.max(p.life / 100, 0);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      ctx.restore();
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    if (particles.length) requestAnimationFrame(drawConfetti);
+  }
+
+  /* ---------- Floating sparkles ---------- */
+  function spawnSparkles() {
+    const wrap = document.getElementById('sparkles');
+    const n = 16;
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement('div');
+      el.className = 'sparkle';
+      const size = randomRange(4, 10);
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.left = randomRange(0, 100) + 'vw';
+      el.style.top = randomRange(100, 140) + 'px';
+      el.style.animationDuration = randomRange(5, 9) + 's';
+      el.style.animationDelay = randomRange(-8, 0) + 's';
+      wrap.appendChild(el);
+    }
+  }
+
+  /* ---------- Split heading for stagger ---------- */
+  function splitText(selector) {
+    const el = document.querySelector(selector);
+    const text = el.textContent;
+    el.innerHTML = text.split('').map(ch => {
+      if (ch === ' ') return '<span style="display:inline-block"> </span>';
+      return `<span style="display:inline-block">${ch}</span>`;
+    }).join('');
+    return el.querySelectorAll('span');
+  }
+
+  /* ---------- Elements ---------- */
+  const cakeWrap = document.getElementById('cakeWrap');
+  const flame = document.getElementById('flame');
+  const smoke = document.getElementById('smoke');
+  const btn = document.getElementById('blowBtn');
+  const message = document.getElementById('message');
+
+  /* Wish modal elements */
+  const modalOverlay = document.getElementById('modalOverlay');
+  const wishModal = document.getElementById('wishModal');
+  const wishInput = document.getElementById('wish-input');
+  const sendWishBtn = document.getElementById('sendWishBtn');
+  const sentWish = document.getElementById('sentWish');
+
+  let blown = false;
+  let wishSent = false;
+
+  /* Enable button after a short delay so entrance plays first */
+  setTimeout(() => {
+    btn.disabled = false;
+  }, 1400);
+
+  function blowOut() {
+    if (blown) return;
+    blown = true;
+    btn.disabled = true;
+
+    gsap.to('#flame', { scale: 0, opacity: 0, duration: 0.2 });
+    gsap.to('#smoke', { opacity: 0.7, y: -20, duration: 1.2, ease: 'power2.out' });
+    gsap.to('#smoke', { opacity: 0, duration: 0.8, delay: 1 });
+
+    burst(window.innerWidth / 2, window.innerHeight / 2 + 100);
+    drawConfetti();
+
+    gsap.to(message, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' });
+
+    // Open wish modal after a beat
+    setTimeout(() => {
+      openWishModal();
+    }, 900);
+  }
+
+  cakeWrap.addEventListener('click', blowOut);
+  cakeWrap.addEventListener('touchstart', (e) => { e.preventDefault(); blowOut(); }, { passive: false });
+  btn.addEventListener('click', blowOut);
+
+  /* ---------- Wish Modal Logic ---------- */
+  function openWishModal() {
+    modalOverlay.classList.add('open');
+    wishModal.classList.add('open');
+
+    gsap.from('#wishModal h2', { y: 30, opacity: 0, duration: 0.6, ease: 'power2.out' });
+    gsap.from('#wishModal p', { y: 30, opacity: 0, duration: 0.6, ease: 'power2.out', delay: 0.1 });
+    gsap.from('.wish-input-wrap', { y: 30, opacity: 0, duration: 0.6, ease: 'power2.out', delay: 0.2 });
+    gsap.from('#sendWishBtn', { y: 30, opacity: 0, duration: 0.6, ease: 'power2.out', delay: 0.3 });
+  }
+
+  function closeWishModal() {
+    modalOverlay.classList.remove('open');
+    wishModal.classList.remove('open');
+  }
+
+  // Enable send button when typing
+  wishInput.addEventListener('input', () => {
+    sendWishBtn.disabled = wishInput.value.trim().length === 0;
+  });
+
+  sendWishBtn.addEventListener('click', () => {
+    const text = wishInput.value.trim();
+    if (!text || wishSent) return;
+    wishSent = true;
+
+    sendWishBtn.disabled = true;
+    sendWishBtn.textContent = 'Sending…';
+
+    // Confetti burst for sending the wish
+    burst(window.innerWidth / 2, window.innerHeight / 2 - 100);
+    drawConfetti();
+
+    gsap.to('#wishModal h2', { y: -20, opacity: 0, duration: 0.3 });
+    gsap.to('#wishModal p', { y: -20, opacity: 0, duration: 0.3 });
+    gsap.to('.wish-input-wrap', { y: -20, opacity: 0, duration: 0.3 });
+    gsap.to('#sendWishBtn', { y: -20, opacity: 0, duration: 0.3 });
+
+    setTimeout(() => {
+      sentWish.classList.add('show');
+      gsap.from('#sentWish', { scale: 0.8, opacity: 0, duration: 0.5, ease: 'back.out(1.7)' });
+    }, 400);
+
+    // Close modal after showing success
+    setTimeout(() => {
+      closeWishModal();
+    }, 2200);
+  });
+
+  // Close modal by clicking overlay
+  modalOverlay.addEventListener('click', closeWishModal);
+
+  /* ---------- 3D tilt on card ---------- */
+  const card = document.querySelector('.card');
+  document.addEventListener('pointermove', (e) => {
+    if (!card) return;
+    const x = e.clientX / window.innerWidth - 0.5;
+    const y = e.clientY / window.innerHeight - 0.5;
+    card.style.transform = `perspective(1000px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg) scale(1)`;
+  });
+  document.addEventListener('pointerleave', () => {
+    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+  });
+
+  /* ---------- Entrance animations ---------- */
+  const headingSpans = splitText('h1');
+  gsap.from(headingSpans, {
+    y: 60,
+    opacity: 0,
+    duration: 0.8,
+    stagger: 0.03,
+    ease: 'back.out(1.6)',
+    delay: 0.2
+  });
+  gsap.from('.badge', { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out', delay: 0.1 });
+  gsap.from('.name', { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out', delay: 0.3 });
+  gsap.from('.age', { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out', delay: 0.45 });
+  gsap.from('.cake-wrap', { y: 40, opacity: 0, duration: 0.9, ease: 'back.out(1.4)', delay: 0.6 });
+  gsap.from('.wish-btn', { y: 40, opacity: 0, duration: 0.9, ease: 'back.out(1.4)', delay: 0.9 });
+
+  /* ---------- Scroll reveal for note section ---------- */
+  if (typeof ScrollTrigger !== 'undefined') {
+    ScrollTrigger.create({
+      trigger: '#note',
+      scroller: document.body,
+      start: 'top 75%',
+      end: 'bottom 25%',
+      toggleClass: { targets: '#noteCard', className: 'reveal' },
+      once: true,
+    });
+  }
+
+  /* ---------- Init ---------- */
+  spawnSparkles();
+})();
+</script>
+
+</body>
+</html>
